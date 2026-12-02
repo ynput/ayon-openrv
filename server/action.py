@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 ACTION_IDENTIFIER = "openrv.open_in_rv"
 
-# 'client_types' is not available on older servers
+# 'client_types' is available since ayon-server 1.17.9
 kwargs: dict[str, list[str]] = {}
 if "client_types" in getattr(SimpleActionManifest, "model_fields", {}):
     kwargs["client_types"] = ["web"]
