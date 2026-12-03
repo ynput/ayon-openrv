@@ -12,6 +12,11 @@ if TYPE_CHECKING:
 
 ACTION_IDENTIFIER = "openrv.open_in_rv"
 
+# 'client_types' is available since ayon-server 1.17.9
+kwargs: dict[str, list[str]] = {}
+if "client_types" in getattr(SimpleActionManifest, "model_fields", {}):
+    kwargs["client_types"] = ["web"]
+
 # Media file extensions supported by the action (without leading dot, lowercase).
 # These mirror IMAGE_EXTENSIONS and VIDEO_EXTENSIONS from ayon_core so that the
 # server can query the database without depending on the client library.
@@ -41,6 +46,7 @@ def get_open_in_rv_simple_action() -> SimpleActionManifest:
         entity_type="version",
         entity_subtypes=None,
         allow_multiselection=False,
+        **kwargs,
     )
 
 
