@@ -6,7 +6,7 @@ import os
 from typing import ClassVar
 
 import clique
-from ayon_core.lib.transcoding import IMAGE_EXTENSIONS
+from ayon_core.lib.transcoding import IMAGE_EXTENSIONS, VIDEO_EXTENSIONS
 from ayon_core.pipeline import load
 from ayon_openrv.api.ocio import set_group_ocio_colorspace
 from ayon_openrv.api.pipeline import (
@@ -360,7 +360,7 @@ class MovLoader(BaseMediaLoader):
     """Load mov into OpenRV"""
 
     label = "Load MOV"
-    extensions: ClassVar[set] = {"mov", "mp4"}
+    extensions: ClassVar[set] = {ext.lstrip(".") for ext in VIDEO_EXTENSIONS}
 
     icon = "code-fork"
     color = "orange"
