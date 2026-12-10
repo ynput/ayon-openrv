@@ -113,6 +113,7 @@ async def _get_media_representations(
 
 
 async def _get_openrv_app_options(
+    project_name: str,
     settings_variant: str,
 ) -> list[tuple[str, str]]:
     library = AddonLibrary.getinstance()
@@ -123,35 +124,14 @@ async def _get_openrv_app_options(
             f"Applications addon not found in bundle: {settings_variant}..."
         )
 
-    addon_studio_settings = await applications_addon.get_studio_settings(
-        variant=settings_variant
+    app_items = await applications_addon.get_application_items(
+        project_name, settings_variant
     )
-    if not addon_studio_settings:
-        raise Exception(
-            f"Could not load applications addon settings for"
-            f" variant: {settings_variant}..."
-        )
-
-    applications_settings = getattr(addon_studio_settings, "applications", None)
-    openrv_settings = getattr(applications_settings, "openrv", None)
-    if openrv_settings is None:
-        return []
-
-    group_label = getattr(openrv_settings, "label", "") or "openrv"
-    variants = getattr(openrv_settings, "variants", []) or []
-    output: list[tuple[str, str]] = []
-    for variant in variants:
-        variant_name = getattr(variant, "name", None)
-        if not variant_name:
-            continue
-        variant_label = getattr(variant, "label", "") or variant_name
-        output.append(
-            (
-                f"openrv/{variant_name}",
-                f"{group_label} {variant_label}",
-            )
-        )
-    return output
+    return [
+        (app_item.full_name, app_item.full_label)
+        for app_item in app_items
+        if app_item.host_name == "openrv"
+    ]
 
 
 async def execute_open_in_rv_action(
@@ -185,13 +165,15 @@ async def execute_open_in_rv_action(
     project_name = context.project_name
     version_id = entity_ids[0]
     form_data = context.form_data or {}
-    app_options = await _get_openrv_app_options(executor.variant)
+    app_options = await _get_openrv_app_options(
+        project_name, executor.variant
+    )
     if not app_options:
         return await executor.get_simple_response(
             success=False,
             message=(
                 "No OpenRV variants are configured in Applications "
-                "settings for this bundle variant."
+                "settings for this project and bundle variant."
             ),
         )
     allowed_apps = {value for value, _ in app_options}
