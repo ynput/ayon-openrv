@@ -183,7 +183,7 @@ class BaseMediaLoader(load.LoaderPlugin):
 
         new_rep_name = os.path.basename(filepath)
         source_reps = rv.commands.sourceMediaReps(node)
-        self.log.warning(f">> source_reps: {source_reps}")
+        self.log.debug(f"Source media reps: {source_reps}")
 
         if new_rep_name not in source_reps:
             # add version to the switch group if it's not there yet

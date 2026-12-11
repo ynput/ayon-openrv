@@ -453,7 +453,6 @@ class OpenRVAddon(AYONAddon, IHostAddon, IPluginPaths):
         app_name: str | None = None,
         workfile_path: str | None = None,
         unset_session_filename: bool = False,
-        representation_id: str | None = None,
         network_port: int | None = None,
     ):
         from ayon_applications import ApplicationManager
@@ -491,9 +490,5 @@ class OpenRVAddon(AYONAddon, IHostAddon, IPluginPaths):
         )
         if task_name is not None:
             launch_kwargs["task_name"] = task_name
-        # Used by prelaunch hook to load on launch
-        if representation_id is not None:
-            launch_kwargs["representation_ids"] = [representation_id]
-            launch_kwargs["start_last_workfile"] = False
 
         app_manager.launch(app_name, **launch_kwargs)

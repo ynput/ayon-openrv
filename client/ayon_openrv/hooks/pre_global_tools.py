@@ -53,9 +53,9 @@ class PreGlobalTools(PreLaunchHook):
         packages = ["ayon_menus", "ayon_scripteditor"]
         for package_name in packages:
             package_src = packages_src_folder / package_name
-            package_dest = packages_dest_folder / "{}.zip".format(package_name)
+            package_dest = packages_dest_folder / package_name
 
-            self.log.debug(f"Writing: {package_dest}")
+            self.log.debug(f"Writing: {package_dest}.zip")
             shutil.make_archive(str(package_dest), "zip", str(package_src))
 
         # Install and opt-in the AYON RV packages
