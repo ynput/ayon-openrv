@@ -13,7 +13,6 @@ from ayon_core.addon import (
 )
 from ayon_core.lib.transcoding import IMAGE_EXTENSIONS, VIDEO_EXTENSIONS
 from ayon_core.pipeline import get_representation_path
-from ayon_core.settings import get_project_settings
 
 
 from .constants import OPENRV_ROOT_DIR
@@ -458,9 +457,7 @@ class OpenRVAddon(AYONAddon, IHostAddon, IPluginPaths):
     ):
         from ayon_applications import ApplicationManager
 
-        app_manager = ApplicationManager(
-            get_project_settings(project_name)
-        )
+        app_manager = ApplicationManager()
         if not app_name:
             openrv_app = app_manager.find_latest_available_variant_for_group(
                 "openrv"
