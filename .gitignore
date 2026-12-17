@@ -167,3 +167,4 @@ site/
 node_modules/
 
 .aider*
+.docs-setup/

@@ -425,6 +425,22 @@ class OpenRVAddon(AYONAddon, IHostAddon, IPluginPaths):
             if task:
                 task_name = task.get("name")
 
+        if not task_name:
+            task_names = sorted(
+                task["name"]
+                for task in ayon_api.get_tasks(
+                    project_name,
+                    folder_ids={product["folderId"]},
+                    fields={"name"},
+                )
+            )
+            if not task_names:
+                raise RuntimeError(
+                    "OpenRV can only be launched in a task, but the version"
+                    f" has no task and folder '{folder_path}' has no tasks."
+                )
+            task_name = task_names[0]
+
         return folder_path, task_name
 
     def _launch_openrv(

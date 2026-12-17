@@ -7,6 +7,6 @@ client_dir = "ayon_openrv"
 ayon_server_version = ">=1.1.2"
 ayon_required_addons = {
     "core": ">=1.8.0",
-    "applications": ">=0.2.0",
+    "applications": ">=1.4.3",
 }
 ayon_compatible_addons = {}
