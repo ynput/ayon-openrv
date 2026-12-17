@@ -1,6 +1,8 @@
 import contextlib
 
+import qtawesome
 import rv
+from qtpy.QtGui import QFontDatabase
 
 
 @contextlib.contextmanager
@@ -37,3 +39,27 @@ def group_member_of_type(group_node, member_type):
     for node in rv.commands.nodesInGroup(group_node):
         if rv.commands.nodeType(node) == member_type:
             return node
+
+
+def remove_rv_fontawesome_font():
+    """Remove RV's FontAwesome font so qtawesome's 'fa' icons render.
+
+    RV registers FontAwesome 4.1 under the same family name as the
+    FontAwesome 4.7 font of qtawesome. Qt resolves that family to RV's
+    older font, so every 'fa.' icon added after FontAwesome 4.1 is blank.
+    FontAwesome 4.7 contains all glyphs of 4.1, so RV keeps working with
+    qtawesome's font.
+    """
+    family = qtawesome.font("fa", 1).family()
+
+    # Application font ids are indices in the order the fonts were added,
+    # qtawesome's font is the last match.
+    font_ids = []
+    font_id = 0
+    while families := QFontDatabase.applicationFontFamilies(font_id):
+        if family in families:
+            font_ids.append(font_id)
+        font_id += 1
+
+    for font_id in font_ids[:-1]:
+        QFontDatabase.removeApplicationFont(font_id)

@@ -6,6 +6,7 @@ import pyblish
 import rv
 
 from ..constants import OPENRV_ROOT_DIR
+from .lib import remove_rv_fontawesome_font
 
 from ayon_core.host import HostBase, ILoadHost, IWorkfileHost, IPublishHost
 from ayon_core.pipeline import (
@@ -40,6 +41,8 @@ class OpenRVHost(HostBase, IWorkfileHost, ILoadHost, IPublishHost):
         register_loader_plugin_path(LOAD_PATH)
         register_creator_plugin_path(CREATE_PATH)
         register_inventory_action_path(INVENTORY_PATH)
+
+        remove_rv_fontawesome_font()
 
     def open_workfile(self, filepath):
         return rv.commands.addSources([filepath])
